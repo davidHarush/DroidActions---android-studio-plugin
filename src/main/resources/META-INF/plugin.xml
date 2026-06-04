@@ -1,0 +1,67 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>com.droidactions.plugin.DroidActions</id>
+    <name>Discount Plugin</name>
+    <vendor url="https://github.com/davidharush">David Harush</vendor>
+    <description><![CDATA[
+        Fast daily ADB actions for Android Studio.<br><br>
+        Capture screenshots, reset apps, uninstall packages, and cold boot emulators directly from the main toolbar.
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+    <depends>org.jetbrains.android</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.droidactions.plugin.settings.DroidActionsSettings"/>
+        <notificationGroup id="DroidActions" displayType="BALLOON" isLogByDefault="true"/>
+        <toolWindow id="Discount Plugin"
+                    anchor="right"
+                    icon="AllIcons.RunConfigurations.Application"
+                    factoryClass="com.droidactions.plugin.toolwindow.DroidActionsToolWindowFactory"
+                    canCloseContent="false"/>
+        <projectConfigurable
+                id="com.droidactions.plugin.settings"
+                parentId="tools"
+                instance="com.droidactions.plugin.settings.DroidActionsConfigurable"
+                displayName="Discount Plugin"/>
+    </extensions>
+
+    <actions>
+        <action id="DroidActions.CaptureScreenshot"
+                class="com.droidactions.plugin.actions.CaptureScreenshotAction"
+                text="Capture Screenshot"
+                description="Capture a screenshot from the selected Android device">
+            <add-to-group group-id="MainToolbarLeft" anchor="last"/>
+        </action>
+        <action id="DroidActions.ResetApp"
+                class="com.droidactions.plugin.actions.ResetAppAction"
+                text="Reset App"
+                description="Force stop, clear data, and relaunch the current app">
+            <add-to-group group-id="MainToolbarLeft" anchor="last"/>
+        </action>
+        <action id="DroidActions.UninstallApp"
+                class="com.droidactions.plugin.actions.UninstallAppAction"
+                text="Uninstall App"
+                description="Uninstall the current app from the selected device">
+            <add-to-group group-id="MainToolbarLeft" anchor="last"/>
+        </action>
+        <action id="DroidActions.ColdBootEmulator"
+                class="com.droidactions.plugin.actions.ColdBootEmulatorAction"
+                text="Cold Boot Emulator"
+                description="Restart the selected emulator without snapshot restore">
+            <add-to-group group-id="MainToolbarLeft" anchor="last"/>
+        </action>
+
+        <group id="DroidActions.ToolsGroup"
+               text="Discount Plugin"
+               popup="true"
+               icon="AllIcons.RunConfigurations.Application">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <reference ref="DroidActions.CaptureScreenshot"/>
+            <reference ref="DroidActions.ResetApp"/>
+            <reference ref="DroidActions.UninstallApp"/>
+            <separator/>
+            <reference ref="DroidActions.ColdBootEmulator"/>
+        </group>
+    </actions>
+</idea-plugin>
