@@ -2,6 +2,16 @@
 
 Discount Plugin is an Android Studio plugin that turns common ADB commands into quick toolbar actions.
 
+## Install
+
+Download the latest plugin ZIP directly from the repository:
+
+[Download Discount Plugin 1.3.6](https://github.com/davidHarush/DroidActions---android-studio-plugin/raw/main/downloads/DroidActions-1.3.6.zip)
+
+Install it in Android Studio from:
+
+`Settings/Preferences > Plugins > gear icon > Install Plugin from Disk...`
+
 ## MVP
 
 - Capture screenshots from a connected device or emulator
